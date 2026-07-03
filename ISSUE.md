@@ -267,7 +267,7 @@ export default defineConfig({
 
 工厂函数每次调用时，函数体内的 `return [...]` 是在**调用时、在当前执行上下文里**新建的字面量数组，不是 jiti 包装过的 `module.exports` 本身，因此天然是原生数组，绕开了 Proxy 包装问题。
 
-修复后在真实项目（`tamp-h5`、`tamp-tra`）和本仓库 demo2 上均验证通过：`-webkit-transform` 全部保留，未出现任何不兼容的 `inset` 简写。
+修复后在真实项目和本仓库 demo2 上均验证通过：`-webkit-transform` 全部保留，未出现任何不兼容的 `inset` 简写。
 
 同时移除了此前作为临时规避手段引入的 `@rsbuild/plugin-css-minimizer`（cssnano）—— 该 workaround 只是绕开了 Lightning CSS 压缩器，并未解决 Proxy 包装导致 targets 失效的根本问题，修复后不再需要。
 
