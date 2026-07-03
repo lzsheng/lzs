@@ -1,0 +1,174 @@
+// 业务样式 — 含 transform / flex 等需要 vendor prefix 的属性
+// lightningcss minimizer 不应把 top/right/bottom/left 合并成 inset，
+// 也不应去掉 -webkit-transform
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f5f5f9;
+    font-size: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+}
+
+.app-container {
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+.app-header {
+    background: linear-gradient(135deg, #1677ff 0%, #0d5bd9 100%);
+    padding: 24px 16px 20px;
+    color: #fff;
+
+    .app-title {
+        margin: 0 0 4px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .app-subtitle {
+        margin: 0;
+        font-size: 12px;
+        opacity: 0.8;
+    }
+}
+
+.app-body {
+    padding: 16px;
+}
+
+.action-bar {
+    margin-bottom: 16px;
+}
+
+// 按钮 — 含 transform 的 active 态，测试 -webkit-transform 是否被保留
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: opacity 0.15s ease;
+
+    &:active {
+        // lightningcss 若按现代目标处理，会去掉 -webkit-transform
+        -webkit-transform: scale(0.97);
+        transform: scale(0.97);
+    }
+
+    &-primary {
+        background-color: #1677ff;
+        color: #fff;
+    }
+
+    &-secondary {
+        background-color: #fff;
+        color: #1677ff;
+        border: 1px solid #1677ff;
+    }
+
+    &-full {
+        background-color: #1677ff;
+        color: #fff;
+        border-radius: 0;
+    }
+}
+
+// 卡片 — flex 布局，含 -webkit-* 前缀
+.card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+        -ms-flex-align: center;
+            align-items: center;
+    background: #fff;
+    border-radius: 8px;
+    padding: 14px 12px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+
+    // transform 用于卡片悬停效果
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+
+    &-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        background: #e8f0fe;
+        flex-shrink: 0;
+        margin-right: 12px;
+
+        // 旋转动画，需要 -webkit-transform
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+        transition: -webkit-transform 0.3s ease;
+        transition: transform 0.3s ease;
+    }
+
+    &-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &-title {
+        font-size: 15px;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 4px;
+    }
+
+    &-desc {
+        font-size: 12px;
+        color: #999;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+// 固定底部栏 — position:fixed + top/right/bottom/left 分开写
+// lightningcss minimizer 不应将这四个属性合并成 inset
+.fixed-bar {
+    position: fixed;
+    // 这四行是核心测试点：不能被合并成 inset: auto 0 0 0
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 8px 16px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    background: #fff;
+    box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.08);
+
+    // 入场动画用 translateY，需要 -webkit-transform
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+}
+
+// 与真实项目 App.scss 中的 .absolute-cover 完全一致的写法。
+// 这是真实项目 tamp-h5 中实际触发 bug 的规则：
+// 源码写 top/bottom/left/right 分开（为了兼容 iOS 9），
+// 但未修复配置下的构建产物会把它合并成 inset:0（需要 iOS 15+ / Android 87+）。
+.absolute-cover {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
